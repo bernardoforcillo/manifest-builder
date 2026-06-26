@@ -1,0 +1,13 @@
+root = "."
+tmp_dir = "tmp"
+
+[build]
+  cmd = "sh -c 'cd src && pnpm build && cd .. && go build -o ./tmp/main ./cmd/main'"
+  bin = "./tmp/main"
+  include_ext = ["go", "ts", "tsx", "js", "jsx", "json", "html", "css"]
+  include_dir = ["cmd", "src"]
+  exclude_dir = ["tmp", "node_modules", "dist", ".git", "cmd/main/web", "build", "out", ".next"]
+  stop_on_error = true
+
+[log]
+  time = true
